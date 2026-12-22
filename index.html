@@ -7,8 +7,8 @@
   <meta name="description" content="Portfolio de Marouane Yoda, étudiant en Data Science, passionné de handball et de nouvelles technologies.">
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="./index_files/css2" rel="stylesheet">
-  <link href="./index_files/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
     :root {
       --bg: #f5f7ff; --surface: #eef1fc; --card: rgba(255,255,255,0.82);
@@ -320,6 +320,24 @@
     .bilan-item .b-icon.amber { background:rgba(217,119,6,0.1); color:var(--amber); }
     .bilan-item h3 { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:10px; }
     .bilan-item p { font-size:.87rem; color:var(--muted); line-height:1.8; }
+  
+    section[id]{scroll-margin-top:64px}
+    .toggle{display:none}
+    @media(max-width:1000px){
+      .toggle{display:block;color:var(--primary);background:white;border:1px solid var(--border);padding:10px 18px;border-radius:12px;font:inherit;cursor:pointer}
+      .toggle[aria-expanded=false]+ul{display:none}
+      .nav-links{position:absolute;top:64px;left:0;width:100%;background:var(--bg);padding:12px 5%;flex-direction:column;max-height:calc(100dvh - 64px);overflow:auto}
+      .nav-links a{display:block;padding:11px 16px;font-size:1rem}
+    }
+    @media(max-width:600px){
+      .hero{padding:100px 5% 50px;gap:36px}
+      .hero-text{min-width:0;width:100%}
+      .hero-text h1{font-size:9.6vw;letter-spacing:-.04em}
+      .hero-image-frame{width:min(310px,84vw);height:auto;aspect-ratio:31/37}
+      .section{overflow-wrap:anywhere}
+      .hero-buttons .btn{width:100%;justify-content:center}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
@@ -331,7 +349,8 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="logo">Marouane <span>Yoda</span></div>
-    <ul class="nav-links">
+    <button class="toggle" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="nav-links" id="links">
       <li><a href="#about">À propos</a></li>
       <li><a href="#skills">Compétences</a></li>
       <li><a href="#parcours">Parcours</a></li>
@@ -345,20 +364,20 @@
   <section class="hero">
     <div class="hero-text">
       <h1>Data Science &amp;<br><span class="gradient">Développement digital</span></h1>
-      <p>Étudiant de 20 ans en Data Science, passionné par l'analyse de données, le handball et l'univers des nouvelles technologies. Curieux, en apprentissage constant.</p>
+      <p>En BUT Science des données à Niort, j’utilise Python et SQL pour préparer les données et Power BI pour présenter les résultats. Découvre mes projets, de la conception d’une base de données à la création de tableaux de bord.</p>
       <div class="hero-tags">
         <span class="hero-tag"><i class="bi bi-mortarboard-fill"></i> Étudiant en Data Science</span>
         <span class="hero-tag handball"><i class="bi bi-trophy-fill"></i> Handballeur</span>
         <span class="hero-tag tech"><i class="bi bi-cpu-fill"></i> Passionné de tech</span>
       </div>
       <div class="hero-buttons">
-        <a href="https://marouaneyoda.github.io/#projects" class="btn btn-primary"><i class="bi bi-grid-1x2"></i> Voir mes projets</a>
+        <a href="#projects" class="btn btn-primary"><i class="bi bi-grid-1x2"></i> Voir mes projets</a>
         <a href="https://marouaneyoda.github.io/mes-projets-detailles.html" class="btn btn-accent"><i class="bi bi-arrow-right-circle"></i> Projets détaillés</a>
         <a href="https://marouaneyoda.github.io/moncv.html" class="btn btn-secondary" target="_blank"><i class="bi bi-download"></i>Voir mon  CV</a>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-image-frame"><img src="image marouane.png" alt="Marouane Yoda"></div>
+      <div class="hero-image-frame"><img src="image%20marouane.png" alt="Marouane Yoda"></div>
       <div class="stat-card stat-1">
         <div class="icon blue"><i class="bi bi-graph-up"></i></div>
         <div><div class="label">Spécialisation</div><div class="value">Data Science</div></div>
@@ -375,11 +394,11 @@
     <div class="section-header reveal visible">
       <span class="section-label">À propos</span>
       <h2 class="section-title">Qui suis-<span>je</span> ?</h2>
-      <p class="section-desc">Étudiant de 20 ans à la croisée des données, du code et du terrain.</p>
+      <p class="section-desc">Étudiant à la croisée des données, du code et du terrain.</p>
     </div>
     <div class="about-split">
       <div class="about-bio reveal visible">
-        <div class="age-badge"><i class="bi bi-person-fill"></i> 20 ans — Étudiant en Data Science</div>
+        <div class="age-badge"><i class="bi bi-person-fill"></i> Étudiant en Data Science</div>
         <p>Je m'appelle <strong>Marouane Yoda</strong>, étudiant en <strong>Data Science</strong>. J'apprends à travailler avec les données — les analyser, les visualiser, en tirer quelque chose d'utile. Je suis encore en formation, mais chaque projet me permet d'aller un peu plus loin.</p>
         <p>En dehors des cours, le <strong>handball</strong> prend beaucoup de place dans ma vie. C'est un sport qui m'a appris à travailler en équipe, à rester rigoureux et à garder la tête froide sous pression.</p>
         <p>Je suis aussi quelqu'un qui suit de près l'actualité tech : nouveaux outils, tendances web, évolutions numériques… J'aime comprendre comment ça marche et ce que ça change.</p>
@@ -457,7 +476,7 @@
           <span class="project-tag">Web Design</span>
           <h3>Portfolio Personnel</h3>
           <p>Site portfolio moderne avec animations, design épuré et expérience utilisateur soignée — conçu de A à Z en HTML, CSS et JavaScript.</p>
-          <a href="https://marouaneyoda.github.io/#" class="btn btn-secondary">Voir le projet <i class="bi bi-arrow-right"></i></a>
+          <a href="https://github.com/marouaneyoda/marouaneyoda.github.io" class="btn btn-secondary">Voir le code <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="project-card reveal visible">
@@ -466,7 +485,7 @@
           <span class="project-tag">Data Visualisation</span>
           <h3>Dashboard Analytique</h3>
           <p>Tableau de bord interactif Power BI avec KPIs, mesures DAX, graphiques dynamiques et mise en page orientée prise de décision.</p>
-          <a href="https://marouaneyoda.github.io/#" class="btn btn-secondary">Explorer <i class="bi bi-arrow-right"></i></a>
+          <a href="https://marouaneyoda.github.io/mes-projets-detailles.html#projets" class="btn btn-secondary">Explorer les projets <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="project-card reveal visible">
@@ -475,7 +494,7 @@
           <span class="project-tag">Base de données</span>
           <h3>Conception d'une base de données</h3>
           <p>Modélisation relationnelle complète (MCD/MLD), création des tables en SQL, contraintes d'intégrité et requêtage avancé sur données réelles.</p>
-          <a href="https://marouaneyoda.github.io/#" class="btn btn-secondary">Découvrir <i class="bi bi-arrow-right"></i></a>
+          <a href="https://marouaneyoda.github.io/mes-projets-detailles.html#projets" class="btn btn-secondary">Voir les travaux <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="project-card reveal visible">
@@ -781,6 +800,13 @@
   </footer>
 
   <script>
+    const toggle = document.querySelector('.toggle');
+    const closeMenu = () => toggle.setAttribute('aria-expanded','false');
+    toggle.onclick = () => toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded') !== 'true');
+    document.addEventListener('click', e => { if (!toggle.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true'){closeMenu();toggle.focus();}
+    });
     // Reveal on scroll
     const revealEls = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
@@ -808,3 +834,4 @@
 
 
 </body></html>
+
