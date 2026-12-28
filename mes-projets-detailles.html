@@ -151,7 +151,7 @@
     .project-row.c4::before { background:linear-gradient(90deg,var(--amber),var(--accent)); }
     .project-row.c5::before { background:linear-gradient(90deg,var(--amber),var(--violet)); }
 
-    .project-row-inner { display:grid; grid-template-columns:80px 1fr 220px; align-items:stretch; }
+    .project-row-inner { display:grid; grid-template-columns:80px minmax(0, 1fr) 220px; align-items:stretch; }
 
     .proj-num-col {
       display:flex; align-items:center; justify-content:center; padding:28px 0;
@@ -213,41 +213,38 @@
     .project-row:hover .tool { border-color:rgba(14,165,233,0.25); color:var(--text); }
     .tool i { font-size:.75rem; color:var(--accent); }
 
-    /* IMAGE COLUMN */
+    /* PROJECT PREVIEWS */
     .proj-img-col {
       border-left:1px solid var(--border); overflow:hidden;
-      display:flex; align-items:stretch; cursor:pointer; position:relative;
+      display:flex; align-items:stretch; position:relative;
     }
-    .proj-img-col:hover .img-overlay { opacity:1; }
+    .proj-img-col:focus-visible { outline:3px solid var(--primary); outline-offset:-3px; }
     .img-overlay {
-      position:absolute; inset:0; background:rgba(14,165,233,0.15);
-      display:flex; align-items:center; justify-content:center;
-      opacity:0; transition:opacity .25s ease; font-size:1.8rem; color:var(--primary);
+      position:absolute; right:10px; bottom:10px; padding:5px 10px;
+      border-radius:8px; background:var(--text); color:#fff; font-size:.8rem; font-weight:600;
     }
-    .proj-img-col img {
-      width:100%; height:100%; object-fit:cover;
-      transition:transform .4s ease, filter .4s ease;
-      filter:brightness(.9) saturate(.9); display:block;
-    }
-    .project-row:hover .proj-img-col img { transform:scale(1.06); filter:brightness(1) saturate(1.1); }
+    .proj-img-col img { width:100%; height:100%; object-fit:cover; display:block; }
 
     /* LIGHTBOX */
     .lb-modal {
-      display:none; position:fixed; inset:0; z-index:9999;
-      background:rgba(12,17,40,0.96); align-items:center; justify-content:center;
-      backdrop-filter:blur(12px);
+      position:fixed; inset:0; margin:auto; padding:16px;
+      width:max-content; max-width:calc(100% - 24px); max-height:calc(100% - 24px);
+      border:1px solid rgba(255,255,255,.2); border-radius:16px;
+      background:var(--text); color:#fff; overflow:auto;
     }
-    .lb-modal.active { display:flex; animation:fadeIn .2s ease; }
-    .lb-inner { position:relative; max-width:90vw; max-height:90vh; }
-    .lb-inner img { max-width:90vw; max-height:85vh; border-radius:16px; box-shadow:0 40px 100px rgba(0,0,0,0.5); object-fit:contain; }
+    .lb-modal::backdrop { background:rgba(12,17,40,.92); }
+    body:has(.lb-modal[open]) { overflow:hidden; }
     .lb-close {
-      position:fixed; top:24px; right:28px; width:44px; height:44px; border-radius:50%;
-      background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
-      color:#fff; font-size:1.3rem; display:flex; align-items:center; justify-content:center;
-      cursor:pointer; transition:all .2s ease;
+      display:block; margin:0 0 12px auto; min-height:44px; padding:0 14px;
+      border-radius:10px; border:1px solid rgba(255,255,255,.45);
+      background:transparent; color:#fff; font:inherit; cursor:pointer;
     }
-    .lb-close:hover { background:rgba(14,165,233,0.2); border-color:var(--accent); color:var(--accent); }
-    .lb-caption { position:absolute; bottom:-36px; left:0; right:0; text-align:center; color:var(--muted); font-size:.82rem; }
+    .lb-close:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+    .lb-img {
+      display:block; width:auto; height:auto; max-width:100%;
+      max-height:calc(100dvh - 150px); margin:auto; object-fit:contain;
+    }
+    .lb-caption { margin-top:10px; text-align:center; font-size:.88rem; }
 
     /* CTA */
     .bottom-cta {
@@ -278,20 +275,33 @@
     .socials a:hover { color:var(--text); border-color:var(--border-h); transform:translateY(-2px); }
 
     @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.78)} }
-    .reveal { opacity:0; transform:translateY(20px); transition:opacity .55s ease,transform .55s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    #projets { scroll-margin-top:67px; }
 
     @media(max-width:900px) {
-      .project-row-inner { grid-template-columns:60px 1fr; }
-      .proj-img-col { display:none; }
+      .project-row-inner { grid-template-columns:60px minmax(0, 1fr); }
+      .proj-img-col {
+        grid-column:1 / -1; height:clamp(150px, 42vw, 320px);
+        border-left:0; border-top:1px solid var(--border); background:var(--bg);
+      }
+      .proj-img-col img { object-fit:contain; }
     }
     @media(max-width:600px) {
       .section { padding:70px 5%; }
       .navbar { padding:0 5%; }
       .bottom-cta { padding:26px; flex-direction:column; }
       .hero { padding:100px 5% 60px; }
+      .counter-item { min-width:0; padding:16px 8px; }
+      .counter-item .num { font-size:clamp(1rem, 5vw, 1.65rem); }
+      .project-row-inner { grid-template-columns:40px minmax(0, 1fr); }
+      .proj-content { padding:18px 14px; overflow-wrap:anywhere; }
+      .proj-cat { flex-shrink:1; min-width:0; }
+      .proj-ghost { font-size:3rem; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior:auto; animation:none !important; transition:none !important; }
+      .project-row:hover, .nav-back:hover, .btn:hover, .socials a:hover { transform:none; }
     }
   </style>
 </head>
@@ -303,13 +313,15 @@
 
   <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
 
-  <!-- LIGHTBOX -->
-  <div class="lb-modal" id="lbModal">
-    <button class="lb-close" id="lbClose"><i class="bi bi-x-lg"></i></button>
-    <div class="lb-inner" id="lbInner">
-      <div class="lb-caption" id="lbCaption"></div>
-    </div>
-  </div>
+  <dialog class="lb-modal" id="lbModal" aria-labelledby="lbCaption">
+    <form method="dialog">
+      <button class="lb-close" type="submit" autofocus>Fermer</button>
+    </form>
+    <figure>
+      <img class="lb-img" id="lbImg" alt="Capture du projet">
+      <figcaption class="lb-caption" id="lbCaption"></figcaption>
+    </figure>
+  </dialog>
 
   <!-- NAVBAR -->
   <nav class="navbar">
@@ -326,7 +338,7 @@
         Les <strong>12 Situations d'Apprentissage et d'Évaluation</strong> réalisées durant ma première année de BUT Science des Données, réparties sur les deux semestres. Chaque projet confronte théorie et réalité du terrain — du reporting à l'enquête statistique, en passant par les bases de données et la datavisualisation.
       </p>
       <div class="counter-row">
-        <div class="counter-item"><span class="num">13</span><span class="lbl">projets SAE</span></div>
+        <div class="counter-item"><span class="num">12</span><span class="lbl">projets SAE</span></div>
         <div class="counter-item"><span class="num">2</span><span class="lbl">semestres</span></div>
         <div class="counter-item"><span class="num">BUT1</span><span class="lbl">SD — Data</span></div>
       </div>
@@ -339,14 +351,14 @@
 
   <!-- PROJETS -->
   <section class="section" id="projets">
-    <div class="section-label reveal">SAE — 12 projets</div>
-    <h2 class="reveal">Situations d'<span>apprentissage</span></h2>
-    <p class="section-sub reveal">Du reporting à la modélisation statistique, en passant par SQL, l'enquête de terrain et la datavisualisation Power BI. Cliquez sur les aperçus pour les agrandir.</p>
+    <div class="section-label">SAE — 12 projets</div>
+    <h2>Situations d'<span>apprentissage</span></h2>
+    <p class="section-sub">Du reporting à la modélisation statistique, en passant par SQL, l'enquête de terrain et la datavisualisation Power BI. Sélectionnez un aperçu pour l’agrandir.</p>
 
     <div class="project-list">
 
       <!-- SAE 01 - S1 -->
-      <div class="project-row c1 reveal">
+      <div class="project-row c1">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">01</span><span class="proj-ghost">01</span></div>
           <div class="proj-content">
@@ -365,15 +377,15 @@
               <span class="tool"><i class="bi bi-bar-chart-line"></i> Power BI</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 01 — Création d'un reporting">
-            <img src="sae-1-1.jpg" alt="SAE 1" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-1-1.jpg" aria-label="Agrandir l’aperçu — SAE 01 — Création d'un reporting" data-caption="SAE 01 — Création d'un reporting">
+            <img src="sae-1-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 02 - S1 -->
-      <div class="project-row c2 reveal">
+      <div class="project-row c2">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">02</span><span class="proj-ghost">02</span></div>
           <div class="proj-content">
@@ -386,15 +398,15 @@
               <span class="tool"><i class="bi bi-file-spreadsheet"></i> Excel</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 02 — Fichiers de données">
-            <img src="sae-2-1.jpg" alt="SAE 2" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-2-1.jpg" aria-label="Agrandir l’aperçu — SAE 02 — Fichiers de données" data-caption="SAE 02 — Fichiers de données">
+            <img src="sae-2-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 03 - S1 -->
-      <div class="project-row c3 reveal">
+      <div class="project-row c3">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">03</span><span class="proj-ghost">03</span></div>
           <div class="proj-content">
@@ -413,15 +425,15 @@
               <span class="tool"><i class="bi bi-bar-chart"></i> Statistique descriptive</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 03 — Analyse exploratoire simple">
-            <img src="sae-3-1.jpg" alt="SAE 3" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-3-1.jpg" aria-label="Agrandir l’aperçu — SAE 03 — Analyse exploratoire simple" data-caption="SAE 03 — Analyse exploratoire simple">
+            <img src="sae-3-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 04 - S1 -->
-      <div class="project-row c4 reveal">
+      <div class="project-row c4">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">04</span><span class="proj-ghost">04</span></div>
           <div class="proj-content">
@@ -433,15 +445,15 @@
               <span class="tool"><i class="bi bi-file-spreadsheet"></i> Excel</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 04 — Production de données en entreprise">
-            <img src="sae-4-1.jpg" alt="SAE 4" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-4-1.jpg" aria-label="Agrandir l’aperçu — SAE 04 — Production de données en entreprise" data-caption="SAE 04 — Production de données en entreprise">
+            <img src="sae-4-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 05 - S1 -->
-      <div class="project-row c1 reveal">
+      <div class="project-row c1">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">05</span><span class="proj-ghost">05</span></div>
           <div class="proj-content">
@@ -453,15 +465,15 @@
               <span class="tool"><i class="bi bi-globe2"></i> Anglais</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 05 — Présentation en anglais">
-            <img src="sae-5-1.jpg" alt="SAE 5" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-5-1.jpg" aria-label="Agrandir l’aperçu — SAE 05 — Présentation en anglais" data-caption="SAE 05 — Présentation en anglais">
+            <img src="sae-5-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 06 - S1 -->
-      <div class="project-row c2 reveal">
+      <div class="project-row c2">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">06</span><span class="proj-ghost">06</span></div>
           <div class="proj-content">
@@ -474,15 +486,15 @@
               <span class="tool"><i class="bi bi-file-spreadsheet"></i> Excel</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 06 — Mise en œuvre d'une enquête">
-            <img src="sae-6-1.jpg" alt="SAE 6" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-6-1.jpg" aria-label="Agrandir l’aperçu — SAE 06 — Mise en œuvre d'une enquête" data-caption="SAE 06 — Mise en œuvre d'une enquête">
+            <img src="sae-6-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 07 - S2 -->
-      <div class="project-row c3 reveal">
+      <div class="project-row c3">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">07</span><span class="proj-ghost">07</span></div>
           <div class="proj-content">
@@ -494,15 +506,15 @@
               <span class="tool"><i class="bi bi-diagram-2"></i> MCD / MLD</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 07 — Base de données SQL">
-            <img src="sae-7-1.jpg" alt="SAE 7" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-7-1.jpg" aria-label="Agrandir l’aperçu — SAE 07 — Base de données SQL" data-caption="SAE 07 — Base de données SQL">
+            <img src="sae-7-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 08 - S2 -->
-      <div class="project-row c4 reveal">
+      <div class="project-row c4">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">08</span><span class="proj-ghost">08</span></div>
           <div class="proj-content">
@@ -514,15 +526,15 @@
               <span class="tool"><i class="bi bi-filetype-py"></i> Python</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 08 — Échantillonnage statistique">
-            <img src="sae-8-1.jpg" alt="SAE 8" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-8-1.jpg" aria-label="Agrandir l’aperçu — SAE 08 — Échantillonnage statistique" data-caption="SAE 08 — Échantillonnage statistique">
+            <img src="sae-8-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 09 - S2 -->
-      <div class="project-row c1 reveal">
+      <div class="project-row c1">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">09</span><span class="proj-ghost">09</span></div>
           <div class="proj-content">
@@ -544,15 +556,15 @@
               <span class="tool"><i class="bi bi-bar-chart-line"></i> Matplotlib</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 09 — Régression linéaire">
-            <img src="sae-9-1.jpg" alt="SAE 9" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-9-1.jpg" aria-label="Agrandir l’aperçu — SAE 09 — Régression linéaire" data-caption="SAE 09 — Régression linéaire">
+            <img src="sae-9-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 10 - S2 -->
-      <div class="project-row c5 reveal">
+      <div class="project-row c5">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">10</span><span class="proj-ghost">10</span></div>
           <div class="proj-content">
@@ -572,15 +584,15 @@
               <span class="tool"><i class="bi bi-file-spreadsheet"></i> Excel</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 10 — Dataviz Concours">
-            <img src="sae-10-1.jpg" alt="SAE 10" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-10-1.jpg" aria-label="Agrandir l’aperçu — SAE 10 — Dataviz Concours" data-caption="SAE 10 — Dataviz Concours">
+            <img src="sae-10-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 11 - S2 -->
-      <div class="project-row c2 reveal">
+      <div class="project-row c2">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">11</span><span class="proj-ghost">11</span></div>
           <div class="proj-content">
@@ -600,15 +612,15 @@
               <span class="tool"><i class="bi bi-file-spreadsheet"></i> Excel</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 11 — Indicateurs de performance">
-            <img src="sae-11-1.jpg" alt="SAE 11" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-11-1.jpg" aria-label="Agrandir l’aperçu — SAE 11 — Indicateurs de performance" data-caption="SAE 11 — Indicateurs de performance">
+            <img src="sae-11-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
       <!-- SAE 12 - S2 -->
-      <div class="project-row c3 reveal">
+      <div class="project-row c3">
         <div class="project-row-inner">
           <div class="proj-num-col"><span class="proj-num">12</span><span class="proj-ghost">12</span></div>
           <div class="proj-content">
@@ -633,17 +645,17 @@
               <span class="tool"><i class="bi bi-activity"></i> SAS</span>
             </div>
           </div>
-          <div class="proj-img-col" onclick="openLb(this)" data-caption="SAE 12 — Reporting & Dataviz">
-            <img src="sae-12-1.jpg" alt="SAE 12" loading="lazy">
-            <div class="img-overlay"><i class="bi bi-arrows-fullscreen"></i></div>
-          </div>
+          <a class="proj-img-col" href="sae-12-1.jpg" aria-label="Agrandir l’aperçu — SAE 12 — Reporting & Dataviz" data-caption="SAE 12 — Reporting & Dataviz">
+            <img src="sae-12-1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="img-overlay">Agrandir <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
 
     </div>
 
     <!-- CTA -->
-    <div class="bottom-cta reveal">
+    <div class="bottom-cta">
       <div>
         <h3>Voir mon portfolio complet</h3>
         <p>Compétences, projets personnels, outils et informations de contact.</p>
@@ -670,36 +682,32 @@
       document.getElementById('pf').style.width =
         (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
     });
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 70);
-          obs.unobserve(e.target);
+
+    const previewDialog = document.getElementById('lbModal');
+    const previewImage = document.getElementById('lbImg');
+    const previewCaption = document.getElementById('lbCaption');
+
+    if (typeof previewDialog.showModal === 'function') {
+      document.querySelectorAll('.proj-img-col').forEach(link => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          previewImage.src = link.href;
+          previewCaption.textContent = link.dataset.caption;
+          link.focus({ preventScroll: true });
+          previewDialog.showModal();
+        });
+      });
+
+      previewDialog.addEventListener('click', event => {
+        if (event.target !== previewDialog) return;
+        const bounds = previewDialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          previewDialog.close();
         }
       });
-    }, { threshold: 0.07 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    function openLb(col) {
-      const img = col.querySelector('img');
-      if (!img) return;
-      const caption = col.getAttribute('data-caption') || '';
-      const modal = document.getElementById('lbModal');
-      const inner = document.getElementById('lbInner');
-      inner.querySelectorAll('img').forEach(e => e.remove());
-      const bigImg = document.createElement('img');
-      bigImg.src = img.src; bigImg.alt = img.alt;
-      inner.insertBefore(bigImg, document.getElementById('lbCaption'));
-      document.getElementById('lbCaption').textContent = caption;
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-    document.getElementById('lbClose').addEventListener('click', closeLb);
-    document.getElementById('lbModal').addEventListener('click', function(e) { if (e.target === this) closeLb(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
-    function closeLb() {
-      document.getElementById('lbModal').classList.remove('active');
-      document.body.style.overflow = '';
     }
   </script>
 </body>
