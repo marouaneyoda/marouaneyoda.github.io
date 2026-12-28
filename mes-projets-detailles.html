@@ -18,6 +18,9 @@
       --violet: #7c3aed;
       --green: #059669;
       --amber: #d97706;
+      --accent-text: #03678f;
+      --amber-text: #924509;
+      --green-text: #046348;
       --text: #0c1128;
       --muted: #4b5683;
       --border: rgba(29,78,216,0.10);
@@ -173,12 +176,12 @@
     .proj-cat {
       display:inline-block; font-size:.63rem; letter-spacing:1.5px; text-transform:uppercase;
       font-weight:700; padding:4px 12px; border-radius:50px;
-      border:1px solid rgba(14,165,233,0.2); color:var(--accent);
+      border:1px solid rgba(14,165,233,0.2); color:var(--accent-text);
       background:rgba(14,165,233,0.07); flex-shrink:0;
     }
-    .proj-cat.orange { border-color:rgba(217,119,6,0.25); color:var(--amber); background:rgba(217,119,6,0.07); }
+    .proj-cat.orange { border-color:rgba(217,119,6,0.25); color:var(--amber-text); background:rgba(217,119,6,0.07); }
     .proj-cat.violet { border-color:rgba(124,58,237,0.25); color:var(--violet); background:rgba(124,58,237,0.07); }
-    .proj-cat.green { border-color:rgba(5,150,105,0.25); color:var(--green); background:rgba(5,150,105,0.07); }
+    .proj-cat.green { border-color:rgba(5,150,105,0.25); color:var(--green-text); background:rgba(5,150,105,0.07); }
 
     .proj-content h3 { font-size:1.05rem; font-weight:700; line-height:1.35; color:var(--text); margin-bottom:8px; }
     .proj-content > p { color:var(--muted); font-size:.87rem; line-height:1.8; margin-bottom:16px; max-width:640px; }
@@ -196,10 +199,10 @@
       font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;
       margin-bottom:10px;
     }
-    .proj-detail.blue .detail-title { color:var(--accent); }
-    .proj-detail.orange .detail-title { color:var(--amber); }
+    .proj-detail.blue .detail-title { color:var(--accent-text); }
+    .proj-detail.orange .detail-title { color:var(--amber-text); }
     .proj-detail.violet .detail-title { color:var(--violet); }
-    .proj-detail.green .detail-title { color:var(--green); }
+    .proj-detail.green .detail-title { color:var(--green-text); }
     .proj-detail p { font-size:.84rem; color:var(--muted); line-height:1.75; margin:0 0 4px; }
     .proj-detail p:last-child { margin:0; }
 
